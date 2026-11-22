@@ -1,0 +1,14 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+.vscode/
+
+# Gradle / Android
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
