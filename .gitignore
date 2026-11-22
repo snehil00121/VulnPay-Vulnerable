@@ -12,3 +12,8 @@ build/
 local.properties
 *.iml
 .idea/
+
+# Local H2 database files
+backend/data/
+*.mv.db
+*.trace.db
