@@ -9,6 +9,6 @@ import java.util.Optional;
 
 public interface TransactionRepository extends JpaRepository<Transaction,Long>{
     Optional<Transaction> findById(Long id);
-    List<Transaction> findBySenderAccount(Long senderAccount);
-    List<Transaction> findByReceiverAccount(Long receiverAccount);
+    List<Transaction> findBySenderAccount_Id(Long senderAccount_Id);
+    List<Transaction> findByReceiverAccount_Id(Long receiverAccount_Id);
 }
