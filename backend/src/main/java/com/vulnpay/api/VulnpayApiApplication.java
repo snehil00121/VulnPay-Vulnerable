@@ -9,5 +9,4 @@ public class VulnpayApiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(VulnpayApiApplication.class, args);
 	}
-
 }
