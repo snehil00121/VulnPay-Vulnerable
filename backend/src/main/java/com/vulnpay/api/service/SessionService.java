@@ -1,3 +1,5 @@
+package com.vulnpay.api.service;
+
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -16,7 +18,8 @@ public class SessionService{
 
     public Optional<Long> getUserId(String token){
         if(token==null || token.isBlank()){
-            return Optional.ofNullable(sessions.get(token));
+            return Optional.empty();
         }
+        return Optional.ofNullable(sessions.get(token));
     }
 }
