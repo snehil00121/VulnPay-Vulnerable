@@ -43,7 +43,7 @@ public class AccountController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error","Missing or Invalid Token"));
         } 
 
-        String token = authHeader.startsWith("Bearer")
+        String token = authHeader.startsWith("Bearer ")
                 ? authHeader.substring(7).trim()
                 : authHeader.trim();
                 
