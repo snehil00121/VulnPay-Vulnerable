@@ -32,7 +32,7 @@ public class AccountResponse {
         this.accountNumber=accountNumber;
     }
 
-    public String getupiId(){
+    public String getUpiId(){
         return this.upiId;
     }
     public void setUpiId(String upiId){
