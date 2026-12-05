@@ -14,24 +14,25 @@ public class LoginResponse {
         this.userId=userId;
     }
 
-    public getToken(){
+    public String getToken(){
+        return this.token;
+    }
+    public void setToken(String token){
+        this.token = token;
     }
 
-    public getToken(String token){
-        return token;
+    public String getUsername(){
+        return this.username;
+    }
+    public void setUsername(String username){
+        this.username = username;
     }
 
-    public getUsername(){
+    public Long getUserId(){
+        return this.userId;
+    }
+    public void setUserId(Long userId){
+        this.userId=userId;
     }
 
-    public getUsername(username){
-        return username;
-    }
-
-    public getUserId(){
-    }
-
-    public getUserId(userId){
-        return userId;
-    }
 }
