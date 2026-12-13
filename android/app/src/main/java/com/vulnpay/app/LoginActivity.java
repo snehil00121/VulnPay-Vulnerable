@@ -84,7 +84,11 @@ public class LoginActivity extends AppCompatActivity {
                                 ? response.body().getUsername()
                                 : username;
 
-                        sessionManager.saveSession(bearerToken, resolvedUser);
+                        long userId = response.body().getUserId() != null
+                                ? response.body().getUserId()
+                                : -1L;
+
+                        sessionManager.saveSession(bearerToken, userId, resolvedUser);
                         openDashboard();
                         return;
                     }

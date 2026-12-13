@@ -38,7 +38,7 @@ public class TransferResponse {
         this.fromAccount = fromAccount;
     }
 
-    public toAccount getToAccount(){
+    public String getToAccount(){
         return this.toAccount;
     }
     public void setToAccount(String toAccount){

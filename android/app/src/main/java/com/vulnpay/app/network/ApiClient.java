@@ -1,5 +1,7 @@
 package com.vulnpay.app.network;
 
+import com.vulnpay.app.BuildConfig;
+
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
@@ -7,8 +9,15 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
 
-    private static final String BASE_URL = "http://10.0.2.2:8888/";
     private static VulnPayApi instance;
+
+    private static String getBaseUrl() {
+        String url = BuildConfig.API_BASE_URL;
+        if (url == null || url.trim().isEmpty()) {
+            return "http://10.0.2.2:8888/";
+        }
+        return url.endsWith("/") ? url : url + "/";
+    }
 
     public static synchronized VulnPayApi getApi() {
         if (instance == null) {
@@ -20,7 +29,7 @@ public class ApiClient {
                     .build();
 
             Retrofit retrofit = new Retrofit.Builder()
-                    .baseUrl(BASE_URL)
+                    .baseUrl(getBaseUrl())
                     .client(client)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build();
