@@ -113,6 +113,13 @@ public class TransferController {
                     .body(Map.of("error", "Insufficient balance"));
         }
 
+        // Intentional TOCTOU window: leaves balance unlocked between check and update
+        try {
+            Thread.sleep(150);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
         BigDecimal updatedSenderBalance = sender.getBalance().subtract(request.amount());
         BigDecimal updatedReceiverBalance = receiver.getBalance().add(request.amount());
         sender.setBalance(updatedSenderBalance);
