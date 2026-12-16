@@ -1,25 +1,31 @@
 package com.vulnpay.api.service;
 
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.stereotype.Service;
 
-@Service 
-public class SessionService{
-    private final ConcurrentHashMap<String, Long> sessions=new ConcurrentHashMap<>();
+@Service
+public class SessionService {
 
-    public String createSession(Long userId){
-        String token=UUID.randomUUID().toString();
-        sessions.put(token,userId);
+    private record SessionEntry(Long userId, Instant createdAt) {
+    }
+
+    private final ConcurrentHashMap<String, SessionEntry> sessions = new ConcurrentHashMap<>();
+
+    public String createSession(Long userId) {
+        String token = UUID.randomUUID().toString();
+        sessions.put(token, new SessionEntry(userId, Instant.now()));
         return token;
     }
 
-    public Optional<Long> getUserId(String token){
-        if(token==null || token.isBlank()){
+    public Optional<Long> getUserId(String token) {
+        if (token == null || token.isBlank()) {
             return Optional.empty();
         }
-        return Optional.ofNullable(sessions.get(token));
+        SessionEntry entry = sessions.get(token);
+        return entry != null ? Optional.of(entry.userId()) : Optional.empty();
     }
 }
