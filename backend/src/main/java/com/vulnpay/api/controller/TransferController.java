@@ -6,6 +6,7 @@ import com.vulnpay.api.repository.AccountRepository;
 import com.vulnpay.api.repository.TransactionRepository;
 import com.vulnpay.api.service.SessionService;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -84,6 +85,12 @@ public class TransferController {
                     .body(Map.of("error", "Recipient is required"));
         }
 
+        // Intentional precision/rounding flaw: truncates high-scale decimals with FLOOR
+        // instead of normalizing currency amounts to a consistent 2-decimal scale.
+        BigDecimal transferAmount = request.amount().stripTrailingZeros().scale() > 6
+                ? request.amount().setScale(6, RoundingMode.FLOOR)
+                : request.amount();
+
         Long userId = userIdOpt.get();
         List<Account> senderAccounts = accountRepository.findByUserId(userId);
         if (senderAccounts.isEmpty()) {
@@ -108,7 +115,7 @@ public class TransferController {
                     .body(Map.of("error", "Cannot transfer to the same account"));
         }
 
-        if (sender.getBalance().compareTo(request.amount()) < 0) {
+        if (sender.getBalance().compareTo(transferAmount) < 0) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("error", "Insufficient balance"));
         }
@@ -120,8 +127,8 @@ public class TransferController {
             Thread.currentThread().interrupt();
         }
 
-        BigDecimal updatedSenderBalance = sender.getBalance().subtract(request.amount());
-        BigDecimal updatedReceiverBalance = receiver.getBalance().add(request.amount());
+        BigDecimal updatedSenderBalance = sender.getBalance().subtract(transferAmount);
+        BigDecimal updatedReceiverBalance = receiver.getBalance().add(transferAmount);
         sender.setBalance(updatedSenderBalance);
         receiver.setBalance(updatedReceiverBalance);
 
@@ -131,7 +138,7 @@ public class TransferController {
         Transaction tx = new Transaction(
                 sender,
                 receiver,
-                request.amount(),
+                transferAmount,
                 request.note(),
                 Instant.now()
         );
