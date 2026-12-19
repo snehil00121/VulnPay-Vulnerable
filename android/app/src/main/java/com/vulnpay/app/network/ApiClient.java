@@ -1,5 +1,7 @@
 package com.vulnpay.app.network;
 
+import android.util.Log;
+
 import com.vulnpay.app.BuildConfig;
 
 import okhttp3.OkHttpClient;
@@ -9,6 +11,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
 
+    private static final String TAG = "VulnPayHTTP";
     private static VulnPayApi instance;
 
     private static String getBaseUrl() {
@@ -21,7 +24,9 @@ public class ApiClient {
 
     public static synchronized VulnPayApi getApi() {
         if (instance == null) {
-            HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
+            // Intentional vulnerability: dumps full headers (including Bearer tokens)
+            // and request/response bodies to Logcat unconditionally.
+            HttpLoggingInterceptor logging = new HttpLoggingInterceptor(message -> Log.d(TAG, message));
             logging.setLevel(HttpLoggingInterceptor.Level.BODY);
 
             OkHttpClient client = new OkHttpClient.Builder()
