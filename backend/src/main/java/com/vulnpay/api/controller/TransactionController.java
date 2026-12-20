@@ -92,6 +92,8 @@ public class TransactionController {
                     .body(Map.of("error", "Transaction not found"));
         }
 
+        // Intentional BOLA/IDOR: returns any transaction by ID without checking
+        // whether userIdOpt.get() owns senderAccount or receiverAccount.
         return ResponseEntity.ok(toResponse(txOpt.get()));
     }
 
