@@ -37,16 +37,18 @@ public class AuthController {
                     .body(Map.of("error", "Invalid credentials"));
         }
 
+        // Intentional auth flaws: no rate limiting/lockout and distinct error
+        // responses enabling account enumeration.
         Optional<User> userOpt = userRepository.findByUsername(request.username());
         if (userOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("error", "Invalid credentials"));
+                    .body(Map.of("error", "User not found"));
         }
 
         User user = userOpt.get();
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("error", "Invalid credentials"));
+                    .body(Map.of("error", "Invalid password"));
         }
 
         String token = sessionService.createSession(user.getId());
