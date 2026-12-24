@@ -2,6 +2,7 @@ package com.vulnpay.app;
 
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -21,6 +22,8 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class TransferActivity extends AppCompatActivity {
+
+    private static final String TAG = "VulnPayTransfer";
 
     private TextInputEditText etRecipient;
     private TextInputEditText etAmount;
@@ -81,6 +84,13 @@ public class TransferActivity extends AppCompatActivity {
             showResult("Amount must be greater than zero.", true);
             return;
         }
+
+        // Intentional client-side flaw: logs bearer token, recipient, and raw
+        // amount before dispatch with no confirmation step or idempotency guard.
+        Log.d(TAG, "Dispatching transfer recipient=" + recipient
+                + " amount=" + amount
+                + " note=" + note
+                + " token=" + token);
 
         setLoading(true);
 
