@@ -4,6 +4,9 @@ VulnPay is an intentionally vulnerable payment app for practicing Android, API a
 
 > **Warning:** For local, authorized testing only. Do not deploy it on a public network or use real data.
 
+<img width="2000" height="1238" alt="Architecture" src="https://github.com/user-attachments/assets/09f4845d-c55f-4b91-b060-b54a7f87f3de" />
+
+
 ## Features
 
 - Login
