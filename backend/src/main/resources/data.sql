@@ -23,3 +23,5 @@ INSERT INTO transactions(id,sender_account_id,receiver_account_id,amount,note,ti
 INSERT INTO transactions(id,sender_account_id,receiver_account_id,amount,note,timestamp) VALUES (2,3,1,499.00,'Private invoice #88','2026-11-21T14:30:00Z');
 INSERT INTO transactions(id,sender_account_id,receiver_account_id,amount,note,timestamp) VALUES (3,4,1,1500.00,'Electronics order #104','2026-11-22T09:05:00Z');
 
+
+ALTER TABLE transactions ALTER COLUMN id RESTART WITH 4;
