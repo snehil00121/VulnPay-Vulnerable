@@ -1,77 +1,68 @@
-# VulnPay-Vulnerable
+# VulnPay
 
-**VulnPay-Vulnerable** is an intentionally vulnerable payment application (Spring Boot API + Android client) built for practicing web/API security testing, Android mobile pentesting, source code review, and exploit chaining in a controlled local lab.
+VulnPay is an intentionally vulnerable payment app for practicing Android, API and source code security testing. It has a Spring Boot backend and an Android client.
 
-> **Disclaimer:** This repository contains intentional security vulnerabilities for educational and authorized testing purposes only. Do not deploy it to a public network or production environment.
+> **Warning:** For local, authorized testing only. Do not deploy it on a public network or use real data.
 
-## Architecture
+## Features
 
-- **Backend:** Java / Spring Boot (`com.vulnpay.api`) with an in-memory H2 database (`jdbc:h2:mem:vulndb`), running on `http://0.0.0.0:8888`.
-- **Android Client:** Java (`com.vulnpay.app`) using Retrofit + OkHttp (`ApiClient`), connecting to `http://10.0.2.2:8888/` on the Android emulator.
-- **Repository:** `https://github.com/snehil00121/VulnPay-Vulnerable`
+- Login
+- Account balance
+- Money transfer by UPI ID or account number
+- Transaction history
 
-## Setup & Running Locally
+## Requirements
 
-### Prerequisites
-- **Java JDK 17+** (or the version configured in `backend/pom.xml`)
-- **Maven** (or use the included `./mvnw` wrapper)
-- **Android Studio** with an Android Emulator (API 24+ recommended)
+- Java 17 or later
+- Android Studio with an emulator running Android 8.0 (API 26) or later
 
-### 1. Clone the Repository
+You do not need to compile anything.
+
+## Quick Start
+
+### 1. Download both files
+
+- [vulnpay-backend.jar](https://github.com/snehil00121/VulnPay-Vulnerable/releases/download/v0.1.0-lab/vulnpay-backend.jar)
+- [app-debug.apk](https://github.com/snehil00121/VulnPay-Vulnerable/releases/download/v0.1.0-lab/app-debug.apk)
+
+### 2. Start the backend
+
 ```bash
-git clone [https://github.com/snehil00121/VulnPay-Vulnerable.git](https://github.com/snehil00121/VulnPay-Vulnerable.git)
-cd VulnPay-Vulnerable
+java -jar vulnpay-backend.jar
 ```
 
-### 2. Start the Backend API
+Wait for `Started VulnpayApiApplication` and keep the terminal open. The API runs on `http://localhost:8888`.
+
+### 3. Install the app
+
+In Android Studio, open **Device Manager** and start an emulator. Drag `app-debug.apk` onto the emulator window, or run:
+
 ```bash
-cd backend
-./mvnw spring-boot:run
+adb install -r app-debug.apk
 ```
-- API base URL: `http://0.0.0.0:8888`
-- H2 Web Console: `http://localhost:8888/h2-console`
-  - JDBC URL: `jdbc:h2:mem:vulndb`
-  - Username: `sa`
-  - Password: `sa`
 
-## Building the APK & Using It in Android Studio
+### 4. Log in
 
-### Option A: Build the APK from Android Studio UI
-1. Open the `android/` folder in **Android Studio** and wait for Gradle sync to finish.
-2. Check your build variant in the **Build Variants** tool window (typically `debug` for local lab testing).
-3. Select **Build > Generate Bundle(s) / APK(s) > Generate APK(s)** (or **Build > Generate Signed Bundle / APK** for a keystore-signed APK).
-4. Locate the output under:
-   - Debug APK: `android/app/build/outputs/apk/debug/app-debug.apk`
-   - Release APK: `android/app/build/outputs/apk/release/`
+Open **VulnPay** on the emulator and use a test account:
 
-### Option B: Build the APK via Gradle
-```bash
-cd android
-./gradlew :app:assembleDebug
-```
-Output path: `app/build/outputs/apk/debug/app-debug.apk`.
+| Username | Password | UPI ID |
+|---|---|---|
+| `alice` | `ADD_PASSWORD` | `alice@vulnpay` |
+| `bob` | `ADD_PASSWORD` | `bob@vulnpay` |
 
-### Installing & Running on the Android Studio Emulator
-1. Open **Device Manager** in Android Studio and start an emulator.
-2. Install the APK:
-   - **Drag & drop:** Drag `app-debug.apk` onto the running emulator window.
-   - **ADB:**
-     ```bash
-     adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-     ```
-3. Launch **VulnPay** from the app drawer (`LoginActivity`). It targets `http://10.0.2.2:8888/`, which maps to `localhost:8888` on your host machine.
+## Notes
 
-### Inspecting / Re-Importing an Existing APK in Android Studio
-- Go to **File > Profile or Debug APK** (or **Profile or debug APK** from the welcome screen) and select the `.apk` file.
+- The app reaches the backend at `http://10.0.2.2:8888`, the emulator's address for your computer.
+- Data resets each time the backend restarts.
+- Press `Ctrl+C` in the terminal to stop the backend.
 
-> **Using a physical device instead of an emulator?** Update the base URL in `android/app/src/main/java/com/vulnpay/app/network/ApiClient.java` from `http://10.0.2.2:8888/` to your host machine's LAN IP (for example, `http://<your-ip>:8888/`), and ensure your device can reach port `8888`.
+## Source Code
 
-## Verification Commands
-- Check backend reachability:
-  ```bash
-  curl -i http://localhost:8888/api/accounts
-  ```
-- Watch Android Logcat tags:
-  ```bash
-  adb logcat -s VulnPaySession VulnPayHTTP VulnPayTransfer
-  ```
+| Folder | Contents |
+|---|---|
+| `backend/` | Java, Spring Boot, H2 in-memory database |
+| `android/` | Java, Retrofit, OkHttp |
+
+## License
+
+See [LICENSE](LICENSE).
