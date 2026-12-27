@@ -30,7 +30,7 @@ public class AuthController {
     public record LoginRequest(String username, String password) {
     }
 
-    @PostMapping("/login")
+    @PostMapping({"/login", "/auth/login"})
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         if (request == null || request.username() == null || request.password() == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
